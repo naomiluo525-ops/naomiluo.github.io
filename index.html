@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      background: #F9F6F0;
+      color: #1E1A15;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 28px 52px 22px;
+      border-bottom: 1px solid #E0D8CA;
+      position: sticky;
+      top: 0;
+      background: #F9F6F0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: #1E1A15;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8C8070;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #1E1A15; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 72px 52px 60px;
+      border-bottom: 1px solid #E0D8CA;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+      align-items: end;
+    }
+    .hero-role {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #A07850;
+      margin-bottom: 22px;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 58px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: #1E1A15;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: #A07850;
+    }
+    .hero-wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 28px;
+      margin: 36px 0 0;
+    }
+    .hero-wave span {
+      display: inline-block;
+      width: 2.5px;
+      border-radius: 2px;
+      background: #C8A882;
+    }
+    .hero-right { padding-bottom: 6px; }
+    .hero-p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #5A5244;
+      border-left: 1.5px solid #C8A882;
+      padding-left: 20px;
+      margin-bottom: 40px;
+    }
+    .hero-cta { display: flex; gap: 20px; align-items: center; }
+    .btn-dark {
+      padding: 12px 30px;
+      background: #1E1A15;
+      color: #F9F6F0;
+      font-family: 'Lato', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      border-radius: 1px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-dark:hover { background: #3A3530; }
+    .btn-text {
+      font-size: 13px;
+      font-weight: 300;
+      color: #8C8070;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    /* ── WORK ── */
+    .work-section { border-bottom: 1px solid #E0D8CA; }
+    .work-header {
+      padding: 28px 52px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #E0D8CA;
+    }
+    .sec-name {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #A07850;
+    }
+    .sec-note {
+      font-size: 12px;
+      font-weight: 300;
+      color: #A09080;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .work-card {
+      padding: 36px 40px 44px;
+      border-right: 1px solid #E0D8CA;
+      border-bottom: 1px solid #E0D8CA;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+    .work-card:nth-child(even) { border-right: none; }
+    .work-card:hover { background: #F2EBE0; }
+    .work-card:hover .card-arrow { opacity: 1; transform: translate(3px, -3px); }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .card-tag {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 100px;
+    }
+    .tag-audio { background: #F2E4D2; color: #8C5020; }
+    .tag-blog  { background: #E2EBDA; color: #3A5E14; }
+    .tag-brand { background: #DDE2EF; color: #2C3480; }
+    .tag-soon  { background: #EDEAE3; color: #8C8070; }
+
+    .card-year {
+      font-size: 12px;
+      font-weight: 300;
+      color: #B0A490;
+      font-family: 'Playfair Display', serif;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #1E1A15;
+      margin-bottom: 10px;
+    }
+    .card-desc {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #6A6054;
+    }
+    .card-arrow {
+      position: absolute;
+      bottom: 28px;
+      right: 36px;
+      font-size: 16px;
+      color: #A07850;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    /* ── ABOUT ── */
+    .about-section {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      border-bottom: 1px solid #E0D8CA;
+    }
+    .about-left {
+      padding: 48px 40px;
+      border-right: 1px solid #E0D8CA;
+      background: #F2ECE2;
+    }
+    .about-portrait-box {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #E4DBD0;
+      border-radius: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #B0A490;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      margin-bottom: 24px;
+      text-align: center;
+      line-height: 1.8;
+      overflow: hidden;
+    }
+    .about-portrait-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .about-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: #1E1A15;
+      margin-bottom: 4px;
+    }
+    .about-name-sub {
+      font-size: 12px;
+      font-weight: 300;
+      color: #8C8070;
+    }
+    .about-right { padding: 48px 52px; }
+    .about-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: #1E1A15;
+      margin-bottom: 24px;
+    }
+    .about-h2 em { font-style: italic; color: #A07850; }
+    .about-body {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #4A4438;
+      margin-bottom: 14px;
+    }
+    .divider { height: 1px; background: #E0D8CA; margin: 24px 0; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 6px 15px;
+      border: 1px solid #D4CAB8;
+      border-radius: 100px;
+      color: #7A7060;
+      font-weight: 400;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 60px 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.2;
+      color: #1E1A15;
+    }
+    .contact-h2 span { color: #A07850; }
+    .contact-list { padding-top: 8px; }
+    .c-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #E0D8CA;
+      font-size: 14px;
+      font-weight: 300;
+      color: #4A4438;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .c-item:hover { color: #A07850; }
+    .c-item:last-child { border-bottom: none; }
+    .c-arr { font-size: 14px; transition: transform 0.15s; display: inline-block; }
+    .c-item:hover .c-arr { transform: translate(3px, -3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 18px 52px;
+      border-top: 1px solid #E0D8CA;
+      display: flex;
+      justify-content: space-between;
+    }
+    footer span {
+      font-size: 11px;
+      font-weight: 300;
+      color: #A09080;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { gap: 20px; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 48px 24px 40px;
+        gap: 36px;
+      }
+      .hero-h1 { font-size: 40px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card:nth-child(even) { border-right: 1px solid #E0D8CA; }
+      .about-section { grid-template-columns: 1fr; }
+      .about-left { border-right: none; border-bottom: 1px solid #E0D8CA; }
+      .about-portrait-box { aspect-ratio: 1/1; max-width: 200px; }
+      .contact-section { grid-template-columns: 1fr; gap: 36px; padding: 40px 24px; }
+      .work-header, .work-card { padding-left: 24px; padding-right: 24px; }
+      .about-right { padding: 32px 24px; }
+      footer { padding: 16px 24px; flex-direction: column; gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Your Name</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">Writing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-role">Audio Storyteller · Creative Strategist</p>
+      <h1 class="hero-h1">Stories that<br>live in the ear,<br><em>linger in</em><br><em>the mind.</em></h1>
+      <div class="hero-wave" id="wave"></div>
+    </div>
+    <div class="hero-right">
+      <p class="hero-p">I work at the intersection of voice, narrative, and brand — turning ideas into audio experiences, editorial content, and campaigns that people actually feel.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn-dark">View Work</a>
+        <a href="#about" class="btn-text">Read the blog →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work-section" id="work">
+    <div class="work-header">
+      <span class="sec-name">Selected Work</span>
+      <span class="sec-note">six projects</span>
+    </div>
+    <div class="work-grid">
+
+      <a href="#" class="work-card">
+        <div class="card-meta">
+          <span class="card-tag tag-audio">Podcast</span>
+          <span class="card-year">2024</span>
+        </div>
+        <h3 class="card-title">Voices in Between</h3>
+        <p class="card-desc">A six-episode narrative podcast exploring the identity of third-culture kids. Produced, hosted, and edited solo.</p>
+        <div class="card-arrow">↗</div>
+      </a>
+
+      <a href="#" class="work-card">
+        <div class="card-meta">
+          <span class="card-tag tag-audio">Broadcasting</span>
+          <span class="card-year">2023</span>
+        </div>
+        <h3 class="card-title">Live Broadcast Reel</h3>
+        <p class="card-desc">Highlights from two years of live campus broadcasting — news anchoring, cultural events, sports commentary.</p>
+        <div class="card-arrow">↗</div>
+      </a>
+
+      <a href="#" class="work-card">
+        <div class="card-meta">
+          <span class="card-tag tag-blog">Writing</span>
+          <span class="card-year">Ongoing</span>
+        </div>
+        <h3 class="card-title">The Quiet Frequency</h3>
+        <p class="card-desc">A long-form blog on sound culture, media criticism, and the way stories travel through different formats.</p>
+        <div class="card-arrow">↗</div>
+      </a>
+
+      <a href="#" class="work-card">
+        <div class="card-meta">
+          <span class="card-tag tag-brand">Brand Campaign</span>
+          <span class="card-year">2025</span>
+        </div>
+        <h3 class="card-title">Concept: "Hear Here"</h3>
+        <p class="card-desc">A conceptual integrated marketing campaign for an independent bookstore — copy, visual direction, and audio spots.</p>
+        <div class="card-arrow">↗</div>
+      </a>
+
+      <a href="#" class="work-card">
+        <div class="card-meta">
+          <span class="card-tag tag-brand">Copywriting</span>
+          <span class="card-year">2024</span>
+        </div>
+        <h3 class="card-title">Brand Voice Work</h3>
+        <p class="card-desc">A collection of brand voice guides and copy decks for student-run ventures and personal passion projects.</p>
+        <div class="card-arrow">↗</div>
+      </a>
+
+      <a href="#" class="work-card" style="opacity:0.55; cursor:default; pointer-events:none;">
+        <div class="card-meta">
+          <span class="card-tag tag-soon">Coming Soon</span>
+          <span class="card-year">2026</span>
+        </div>
+        <h3 class="card-title">Poster Series</h3>
+        <p class="card-desc">A visual design series in progress — exploring how sound can be translated into image and colour.</p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-left">
+      <div class="about-portrait-box">
+        <!-- Replace the text below with: <img src="your-photo.jpg" alt="Your Name" /> -->
+        Your Photo<br>Here
+      </div>
+      <div class="about-name">Your Name</div>
+      <div class="about-name-sub">London / Shanghai</div>
+    </div>
+    <div class="about-right">
+      <h2 class="about-h2">I believe the best stories find you <em>when you least expect.</em></h2>
+      <p class="about-body">I studied Broadcasting and Hosting as an undergraduate, which taught me to be present — in voice, in timing, in silence. My postgraduate work in Audio Storytelling pushed that further: how do you build a world without images? How does a sentence land differently when it's spoken versus read?</p>
+      <p class="about-body">Now I'm moving toward marketing and brand strategy, drawn to the same questions in a new context: how do you make someone feel something before they've decided to pay attention?</p>
+      <div class="divider"></div>
+      <div class="skills">
+        <span class="skill">Audio Production</span>
+        <span class="skill">Live Broadcasting</span>
+        <span class="skill">Podcast Editing</span>
+        <span class="skill">Brand Voice</span>
+        <span class="skill">Copywriting</span>
+        <span class="skill">Campaign Concepting</span>
+        <span class="skill">Narrative Writing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <h2 class="contact-h2">Let's make something worth <span>hearing.</span></h2>
+    <div class="contact-list">
+      <a class="c-item" href="mailto:hello@yourname.com">
+        <span>hello@yourname.com</span><span class="c-arr">↗</span>
+      </a>
+      <a class="c-item" href="https://linkedin.com/in/yourname" target="_blank" rel="noopener">
+        <span>LinkedIn</span><span class="c-arr">↗</span>
+      </a>
+      <a class="c-item" href="cv.pdf" target="_blank">
+        <span>Download CV</span><span class="c-arr">↗</span>
+      </a>
+      <a class="c-item" href="#work">
+        <span>Listen to Work</span><span class="c-arr">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Your Name</span>
+    <span>Audio Storyteller · Creative Strategist · Open to Opportunities</span>
+  </footer>
+
+  <script>
+    const heights = [5,9,15,20,26,30,28,22,14,8,6,12,18,25,30,28,20,13,8,10,17,24,29,27,19,11,7,9,16,23,28,26,18,12,8,14,22,28,24,16];
+    const wave = document.getElementById('wave');
+    heights.forEach(h => {
+      const b = document.createElement('span');
+      b.style.height = h + 'px';
+      b.style.opacity = (0.25 + (h / 30) * 0.6).toFixed(2);
+      wave.appendChild(b);
+    });
+    let f = 0;
+    const bars = wave.querySelectorAll('span');
+    setInterval(() => {
+      f++;
+      bars.forEach((b, i) => {
+        const v = 0.3 + 0.5 * Math.abs(Math.sin((i + f * 0.15) * 0.45));
+        b.style.opacity = v.toFixed(2);
+      });
+    }, 90);
+  </script>
+
+</body>
+</html>
